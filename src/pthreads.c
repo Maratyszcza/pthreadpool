@@ -21,7 +21,11 @@
 
 		/* Old Android NDKs do not define SYS_futex and FUTEX_PRIVATE_FLAG */
 		#ifndef SYS_futex
-			#define SYS_futex __NR_futex
+			#if defined(__NR_futex)
+				#define SYS_futex __NR_futex
+			#else
+				#define SYS_futex __NR_futex_time64
+			#endif
 		#endif
 		#ifndef FUTEX_PRIVATE_FLAG
 			#define FUTEX_PRIVATE_FLAG 128
